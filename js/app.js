@@ -104,7 +104,7 @@ V[''] = () => {
   const [a, b] = c.range('hari', today()), s = c.summary(S.rekod, a, b);
   return { title: S.tetapan.kedai || 'MY STORE', tab: 0, html: `${tips()}
   <section class="tag"><div>${L('Jualan hari ini', 'Sales today')}</div><div class="big">${fmtRM(s.jualan)}</div><div>${L(helai(s.helai) + ' terjual', helai(s.helai) + ' sold')}</div></section>
-  ${jualable().length ? `<a class="btn pri big-btn" href="#/jual">${L('JUAL', 'SELL')}</a><a class="btn wide" href="#/belanja">${L('Duit keluar (plastik, pos, sewa…)', 'Money out (packaging, postage, rent…)')}</a>`
+  ${jualable().length ? `<a class="btn pri big-btn" href="#/jual">${L('JUAL', 'SELL')}</a><div class="two"><button data-act="kalk">${L('Kalkulator', 'Calculator')}</button><a class="btn" href="#/belanja">${L('Duit keluar', 'Money out')}</a></div>`
       : `<p>${L('Mula dengan masukkan baju yang awak jual.', 'Start by adding the clothes you sell.')}</p><a class="btn pri big-btn" href="#/baju-baru">${L('Tambah baju', 'Add clothes')}</a>`}
   <h2>${L('Rekod hari ini', 'Today’s records')}</h2>${listRekod(antara(a, b), L('Belum ada rekod hari ini.', 'No records yet today.'))}` };
 };
@@ -165,18 +165,19 @@ function borang(title) {
 }
 
 /* jual & stok masuk berkongsi satu aliran: pilih, kemudian semak */
-const baruCart = mode => ({ mode, items: [], disc: '', method: 'Tunai', paid: true, note: '', day: today(), open: null });
+const baruCart = mode => ({ mode, items: [], disc: '', given: '', method: 'Tunai', paid: true, note: '', day: today(), open: null });
 const cartQty = () => cart.items.reduce((n, i) => n + i.qty, 0);
 const cartSum = () => cart.items.reduce((n, i) => n + (parseSen(i.unit) || 0) * i.qty, 0);
+const alatCart = () => { const n = cartQty(); return `<div class="two" style="margin:12px 0"><button data-act="kalk">${L('Kalkulator', 'Calculator')}</button><button class="danger" data-act="batal-cart" ${n ? '' : 'disabled style="opacity:.35"'}>${L('Batal semua', 'Cancel all')}</button></div>`; };
 const tajukCart = mode => mode === 'jual' ? L('Jual', 'Sell') : L('Stok masuk', 'Stock in');
 function pilih(mode) {
   if (cart?.mode !== mode) cart = baruCart(mode);
   const st = c.stockMap(S.rekod), jual = mode === 'jual', n = cartQty(), all = jualable();
   if (all.length === 1 && cart.open === null) cart.open = all[0].id;
   return { title: tajukCart(mode), back: 1, bar: n ? `<a class="btn pri wide" href="#/${mode}-semak">${helai(n)} · ${fmtRM(cartSum())} · ${L('Seterusnya', 'Next')}</a>` : '', html: !all.length ? `<p class="empty">${L('Belum ada baju.', 'No clothes yet.')}</p><a class="btn pri wide" href="#/baju-baru">${L('Tambah baju', 'Add clothes')}</a>` : `
-  <p>${jual ? L('Pilih baju, kemudian tekan saiz yang terjual.', 'Pick an item, then tap the size sold.') : L('Pilih baju, kemudian tekan saiz yang baru sampai.', 'Pick an item, then tap the size that arrived.')} ${L('Tekan 2 kali untuk 2 helai.', 'Tap twice for 2 pcs.')}</p>${all.length > 4 ? cari() : ''}
+  <p>${jual ? L('Pilih baju, kemudian tekan + pada saiz yang terjual.', 'Pick an item, then tap + on the size sold.') : L('Pilih baju, kemudian tekan + pada saiz yang baru sampai.', 'Pick an item, then tap + on the size that arrived.')} ${L('Tertekan lebih? Tekan −.', 'Too many? Tap −.')}</p>${alatCart()}${all.length > 4 ? cari() : ''}
   <ul class="list" style="margin-top:12px">${all.map(p => `<li data-nama="${esc(p.name.toLowerCase())}"><button class="row" data-act="buka" data-v="${esc(p.id)}" aria-expanded="${cart.open === p.id}">${pic(p)}<span class="g"><b>${esc(p.name)}</b><small>${fmtRM(jual ? p.price : p.cost)}</small></span><span class="num">${L('Baki', 'Left:')} ${jumlah(p, st)}</span></button>
-  ${cart.open === p.id ? `<div class="chips pick">${vars(p).map(v => { const x = cart.items.find(i => i.vid === v.id)?.qty; return `<button data-act="tambah" data-v="${esc(v.id)}" aria-pressed="${!!x}">${esc(vname(v))}${x ? ' × ' + x : ''} <small>${L('baki', 'left')} ${st.get(v.id) || 0}</small></button>`; }).join('')}</div>` : ''}</li>`).join('')}</ul>
+  ${cart.open === p.id ? `<div class="pick">${vars(p).map(v => { const x = cart.items.find(i => i.vid === v.id)?.qty || 0, n = esc(vname(v)); return `<div class="row ${x ? 'ada' : ''}"><span class="g"><b>${n}</b><small>${L('Baki', 'Left:')} ${st.get(v.id) || 0}</small></span><span class="step"><button data-act="tolak" data-v="${esc(v.id)}" ${x ? '' : 'disabled'} aria-label="${L('Kurang satu', 'One less')} ${n}">−</button><b>${x}</b><button data-act="tambah" data-v="${esc(v.id)}" aria-label="${L('Tambah satu', 'One more')} ${n}">+</button></span></div>`; }).join('')}</div>` : ''}</li>`).join('')}</ul>
   ${jual ? '' : `<p style="margin-top:12px"><a class="btn wide" href="#/baju-baru">${L('Baju baru? Tambah di sini', 'New item? Add it here')}</a></p>`}` };
 }
 V.jual = () => pilih('jual'); V.masuk = () => pilih('masuk');
@@ -192,12 +193,26 @@ function semak(mode) {
   <div class="two"><div><label for="u${n}">${jual ? L('Harga sehelai (RM)', 'Price each (RM)') : L('Modal sehelai (RM)', 'Cost each (RM)')}</label><input id="u${n}" data-unit="${n}" inputmode="decimal" value="${esc(i.unit)}"></div></div></li>`).join('')}</ul>
   ${jual ? '' : `<span class="lbl">${L('Dah bayar pembekal?', 'Paid the supplier?')}</span>${chips('bayar', ['Dah bayar', 'Belum'], cart.paid ? 'Dah bayar' : 'Belum')}${cart.paid ? '' : `<p class="dim" style="margin-top:8px">${L('Bila dah bayar nanti, tekan “Duit keluar” dan pilih “Bayar pembekal”.', 'When you pay later, tap “Money out” and choose “Pay supplier”.')}</p>`}`}
   ${jual || cart.paid ? `<span class="lbl">${jual ? L('Pelanggan bayar guna apa?', 'How did the customer pay?') : L('Bayar guna apa?', 'How did you pay?')}</span>${chips('cara', CARA, cart.method)}` : ''}
+  ${jual && cart.method === 'Tunai' ? `<label for="gv">${L('Pelanggan bagi berapa? (RM)', 'How much did they give? (RM)')}</label><input id="gv" data-c="given" inputmode="decimal" value="${esc(cart.given)}" placeholder="0.00"><div class="chips" style="margin-top:8px">${[10, 20, 50, 100].map(n => `<button data-act="bagi" data-v="${n}">RM${n}</button>`).join('')}</div><div id="pulang"></div>` : ''}
+  ${alatCart()}
   ${lebih(jual ? L('Diskaun, tarikh atau nota', 'Discount, date or note') : L('Tarikh atau nota', 'Date or note'), `${jual ? `<label for="ds">${L('Diskaun', 'Discount')} (RM)</label><input id="ds" data-c="disc" inputmode="decimal" value="${esc(cart.disc)}" placeholder="0.00">` : ''}
   <label for="th">${L('Tarikh', 'Date')}</label><input id="th" type="date" data-c="day" value="${cart.day}" max="${today()}">
   <label for="nt">${L('Nota', 'Note')}</label><input id="nt" data-c="note" value="${esc(cart.note)}" maxlength="200">`)}` };
 }
 V['jual-semak'] = () => semak('jual'); V['masuk-semak'] = () => semak('masuk');
-function butangCart() { const b = $('[data-act=simpan-cart]'); if (b) b.textContent = `${L('Simpan', 'Save')} · ${fmtRM(cartTotal().tot)}`; }
+function kiraPulang() {
+  const d = $('#pulang'); if (!d) return;
+  const g = cart.given.trim() ? parseSen(cart.given) : undefined, b = g - cartTotal().tot;
+  d.className = g === undefined ? '' : 'pulang' + (g === null || b < 0 ? ' tak' : '');
+  d.innerHTML = g === undefined ? '' : g === null ? L('Tulis jumlah yang betul, contoh 50.00.', 'Enter a valid amount, e.g. 50.00.') : `<span>${b < 0 ? L('Tak cukup lagi', 'Still short') : L('Pulangkan baki', 'Give change')}</span><b>${fmtRM(Math.abs(b))}</b>`;
+}
+let kal = { e: '', baru: false };
+const KEKUNCI = ['C', '⌫', '÷', '×', '7', '8', '9', '-', '4', '5', '6', '+', '1', '2', '3', '=', '0', '.'];
+function paparKal() {
+  const r = c.kira(kal.e), indah = x => x.replace(/-/g, '−');
+  $('#dlg .skrin').innerHTML = `<span>${kal.baru ? '' : esc(indah(kal.e))}</span><b>${kal.e ? r === null ? '–' : indah(r.toLocaleString('en-MY', { maximumFractionDigits: 2 })) : '0'}</b>`;
+}
+function butangCart() { kiraPulang(); const b = $('[data-act=simpan-cart]'); if (b) b.textContent = `${L('Simpan', 'Save')} · ${fmtRM(cartTotal().tot)}`; }
 
 function duitForm(type) {
   const keluar = type === 'belanja';
@@ -334,6 +349,23 @@ const A = {
     if (x) x.qty++; else cart.items.push({ pid: p.id, vid, name: p.name, vname: vname(v), qty: 1, unit: rm(cart.mode === 'jual' ? p.price : p.cost) });
     render();
   },
+  tolak(vid) { const n = cart.items.findIndex(i => i.vid === vid); if (n >= 0) A.kurang(n); },
+  async 'batal-cart'() {
+    if (!await ask(L(`Batal semua ${helai(cartQty())} yang dipilih?`, `Clear all ${helai(cartQty())} picked?`), L('Batal semua', 'Clear all'))) return;
+    const m = cart.mode, open = cart.open; cart = { ...baruCart(m), open };
+    if (route()[0] === m) render(); else history.back();
+  },
+  bagi(v) { cart.given = $('#gv').value = v + '.00'; kiraPulang(); },
+  kalk() {
+    const t = cart?.items.length && route()[0].startsWith(cart.mode) ? cartTotal().tot / 100 : 0;
+    kal = { e: t > 0 ? String(t) : '', baru: t > 0 };
+    const d = $('#dlg'), NM = { C: L('Padam semua', 'Clear'), '⌫': L('Padam satu', 'Delete'), '÷': L('Bahagi', 'Divide'), '×': L('Darab', 'Multiply'), '-': L('Tolak', 'Minus'), '+': L('Campur', 'Plus'), '=': L('Sama dengan', 'Equals') };
+    d.onclose = null;
+    d.innerHTML = `<p><b>${L('Kalkulator', 'Calculator')}</b></p><div class="skrin" style="display:block" aria-live="polite"></div><div class="keys">${KEKUNCI.map(k => `<button data-act="kekunci" data-v="${k}" ${NM[k] ? `class="op" aria-label="${NM[k]}"` : ''}>${k === '-' ? '−' : k}</button>`).join('')}<button class="pri" style="grid-column:span 2;font-size:1rem" data-act="tutup-kalk">${L('Tutup', 'Close')}</button></div>`;
+    d.showModal(); paparKal();
+  },
+  kekunci(k) { kal = c.tekan(kal, k); paparKal(); },
+  'tutup-kalk'() { $('#dlg').close(); },
   lagi1(n) { cart.items[n].qty++; render(); },
   kurang(n) { if (!--cart.items[n].qty) cart.items.splice(n, 1); render(); },
   bayar(v) { cart.paid = v === 'Dah bayar'; render(); },

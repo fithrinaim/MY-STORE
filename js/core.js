@@ -93,6 +93,30 @@ export function summary(rekod, from, to) {
   o.top = [...top.values()].sort((a, b) => b.qty - a.qty);
   return o;
 }
+// Kalkulator: + − × ÷, darab dan bahagi dulu. Operator tergantung di hujung diabaikan. null kalau tak boleh dikira.
+export function kira(expr) {
+  const t = expr.replace(/[+\-×÷.]+$/, '').match(/^-?\d*\.?\d+|[+\-×÷]|\d*\.?\d+/g);
+  if (!t) return null;
+  const sum = [Number(t[0])];
+  for (let i = 1; i < t.length; i += 2) {
+    const n = Number(t[i + 1]);
+    if (t[i] === '+') sum.push(n); else if (t[i] === '-') sum.push(-n);
+    else sum.push(t[i] === '×' ? sum.pop() * n : sum.pop() / n);
+  }
+  const r = Math.round(sum.reduce((a, b) => a + b, 0) * 100) / 100;
+  return Number.isFinite(r) ? r : null;
+}
+// Satu tekanan butang kalkulator. baru = jawapan tadi: nombor mula semula, operator sambung.
+export function tekan({ e, baru }, k) {
+  if (k === 'C') return { e: '', baru: false };
+  if (k === '⌫') return { e: baru ? '' : e.slice(0, -1), baru: false };
+  if (k === '=') { const r = kira(e); return r === null ? { e, baru } : { e: String(r), baru: true }; }
+  if ('+-×÷'.includes(k)) return { e: e ? e.replace(/[+\-×÷.]+$/, '') + k : '', baru: false };
+  if (baru) e = '';
+  const last = e.split(/[+\-×÷]/).pop();
+  if (last.replace('.', '').length >= 9 || (k === '.' && last.includes('.'))) return { e, baru: false };
+  return { e: e + (k === '.' && !last ? '0.' : k), baru: false };
+}
 export function csv(rows) {
   return '\ufeff' + rows.map(r => r.map(v => typeof v === 'number' ? v : '"' + String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""') + '"').join(',') + '\r\n').join('');
 }

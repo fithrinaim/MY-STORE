@@ -50,6 +50,17 @@ test('julat minggu mula Isnin, bulan lintas tahun', () => {
   assert.equal(c.dayKey(a), '2025-12-29'); assert.equal(c.dayKey(b), '2026-01-05');
   assert.equal(c.shift('bulan', '2026-01-31', 1), '2026-02-01'); assert.equal(c.shift('bulan', '2026-01-31', -1), '2025-12-01');
 });
+test('kalkulator', () => {
+  for (const [e, v] of [['89.9×2', 179.8], ['10+5×2', 20], ['100-59.9', 40.1], ['0.1+0.2', 0.3], ['-5+8', 3], ['10÷4', 2.5], ['50+', 50], ['5÷0', null], ['', null]]) assert.equal(c.kira(e), v, e);
+  const taip = (ks, s = { e: '', baru: false }) => [...ks].reduce(c.tekan, s);
+  assert.equal(taip('100-59.9=').e, '40.1');
+  assert.equal(taip('5+×2').e, '5×2');       // tukar operator
+  assert.equal(taip('1.2.3').e, '1.23');     // satu titik sahaja
+  assert.equal(taip('2×3=7').e, '7');        // nombor selepas = mula semula
+  assert.equal(taip('2×3=+1=').e, '7');      // operator selepas = sambung
+  assert.equal(taip('12⌫+⌫3').e, '13'); assert.equal(taip('12C').e, '');
+  assert.equal(taip('2-5=+1=').e, '-2');
+});
 test('csv selamat untuk Excel', () => {
   assert.equal(c.csv([['a"b', '=1+1', -5, 'x,y']]), '\ufeff"a""b","\'=1+1",-5,"x,y"\r\n');
 });

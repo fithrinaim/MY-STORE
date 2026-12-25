@@ -17,15 +17,19 @@ const srv = http.createServer((q, s) => { let f = decodeURIComponent(q.url.split
   await p.fill('[data-qty="m|merah"]', '10'); await p.fill('[data-qty="l|hitam"]', '2'); await shot('borang');
   await act('simpan-baju'); await has('Kurung <b>Mawar</b>'); await p.locator('td:text-is("10")').first().waitFor();
   // masuk 5 M Merah, kos baru
-  await p.goto(url + '#/masuk'); await act('tambah'); await p.click('text=Seterusnya');
+  await p.goto(url + '#/masuk'); await p.locator('[data-act=tambah]').first().click(); await p.click('text=Seterusnya');
   for (let i = 0; i < 4; i++) await act('lagi1'); await p.fill('#u0', '36'); await act('simpan-cart'); await p.waitForURL('**/#/stok'); await p.goto(url + '#/'); await has('−RM180.00');
   // jual 3 dengan diskaun, tekan dua kali
-  await p.click('text="JUAL" >> nth=0'); for (let i = 0; i < 3; i++) await act('tambah'); await shot('jual'); await p.click('text=Seterusnya');
-  await p.click('summary'); await p.fill('#ds', '9.70'); await act('cara', 'QR'); await shot('semak'); await p.locator('[data-act=simpan-cart]').dblclick(); await has('RM260.00');
+  await p.click('text="JUAL" >> nth=0'); for (let i = 0; i < 4; i++) await p.locator('[data-act=tambah]').first().click();
+  await act('batal-cart'); await p.click('dialog button[value="1"]'); await p.waitForTimeout(100); assert.equal(await p.locator('#bar').textContent(), '');
+  for (let i = 0; i < 4; i++) await p.locator('[data-act=tambah]').first().click(); await p.locator('[data-act=tolak]').first().click(); await has('3 helai · RM269.70');
+  await act('kalk'); assert.equal(await p.locator('.skrin b').textContent(), '269.7'); for (const k of ['-', '9', '.', '7', '=']) await act('kekunci', k); assert.equal(await p.locator('.skrin b').textContent(), '260'); await shot('kalkulator'); await act('tutup-kalk');
+  await shot('jual'); await p.click('text=Seterusnya');
+  await p.click('summary'); await p.fill('#ds', '9.70'); await act('bagi', 100); await has('Tak cukup lagi'); await p.fill('#gv', '300'); await has('Pulangkan baki'); await has('RM40.00'); await p.waitForTimeout(3300); await p.locator('#gv').scrollIntoViewIfNeeded(); await shot('baki'); await act('cara', 'QR'); await shot('semak'); await p.locator('[data-act=simpan-cart]').dblclick(); await has('RM260.00');
   await p.waitForTimeout(300); assert.equal(await p.locator('a.row:has-text("Jualan")').count(), 1, 'jualan berganda'); 
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(3300); await shot('hari-ini');
   // jual melebihi stok
-  await p.click('text="JUAL" >> nth=0'); const lh = p.locator('[data-act=tambah]', { hasText: 'L · Hitam' }); for (let i = 0; i < 3; i++) await lh.click();
+  await p.click('text="JUAL" >> nth=0'); const lh = p.locator('[data-act=tambah][aria-label$="L · Hitam"]'); for (let i = 0; i < 3; i++) await lh.click();
   await p.click('text=Seterusnya'); await act('simpan-cart'); await has('ada 2, jual 3'); await p.click('dialog button[value="0"]'); await act('kurang', 0); await act('kurang', 0); await act('kurang', 0); await has('Belum pilih baju');
   // belanja
   await p.goto(url + '#/belanja'); await p.fill('#am', '15'); await act('simpan-duit'); await has('RM65.00');

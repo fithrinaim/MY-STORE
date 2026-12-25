@@ -80,5 +80,15 @@ summary{padding:12px 0;min-height:44px;cursor:pointer}
 th,td{padding:9px 8px;text-align:right}th:first-child,td:first-child{text-align:left;padding-left:14px;overflow-wrap:anywhere}th:last-child,td:last-child{padding-right:14px}
 th{font-size:.875rem;color:var(--dim);font-weight:600}tbody tr+tr td{border-top:1px solid var(--line)}
 td:last-child{font-weight:750;font-size:1.1rem}td small{display:block;color:var(--out);font-size:.8rem}
+.step button:disabled{opacity:.35}
+.pick{padding:0 14px 6px}.pick .row{padding:8px 0;border-top:1px solid var(--line)}
+.pick .step button{min-width:52px;min-height:50px;font-size:1.5rem}.pick .step b{min-width:44px;font-size:1.25rem}
+.pick .ada b{color:var(--pri)}
+.pulang{display:flex;justify-content:space-between;gap:12px;background:var(--soft);color:var(--pri);border-radius:12px;padding:14px;margin-top:10px;font-weight:650}
+.pulang b{font-size:1.4rem}.pulang.tak{color:var(--out)}
+dialog .keys{grid-template-columns:repeat(4,1fr);gap:8px}
+.keys button{min-height:58px;font-size:1.35rem;padding:0}.keys .op{background:var(--soft);color:var(--pri);font-weight:700}
+.skrin{text-align:right;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;overflow-wrap:anywhere}
+.skrin span{display:block;color:var(--dim);min-height:1.5em}.skrin b{font-size:2rem;line-height:1.2}
 .tag.rugi{color:var(--out)}
 summary{font-weight:600;color:var(--pri)}
