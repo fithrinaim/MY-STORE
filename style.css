@@ -1,0 +1,70 @@
+:root{--bg:#f4f5f3;--card:#fff;--ink:#1b201e;--dim:#5c6662;--line:#d9ddda;--pri:#7a1740;--on:#fff;--soft:#f5e6ec;--in:#14693f;--out:#a8390f;--warn:#fbeed2;--warnink:#6b4700;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#141716;--card:#1e2321;--ink:#edf0ee;--dim:#a3ada8;--line:#353c39;--pri:#f09ab9;--on:#3a0a1e;--soft:#3b202b;--in:#7ed3a5;--out:#ff9f78;--warn:#3d3013;--warnink:#f5d48c}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+header,main,#bar,nav{max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 16px 8px;min-height:60px}
+h1{font-size:1.35rem;line-height:1.2;margin:0;flex:1;letter-spacing:-.01em;overflow-wrap:anywhere}
+h2{font-size:1rem;margin:24px 0 8px}
+p{margin:0 0 12px}
+main{padding:4px 16px calc(170px + env(safe-area-inset-bottom))}
+button,.btn{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:46px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
+button:active,.btn:active{opacity:.7}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.pri{background:var(--pri);color:var(--on);border-color:var(--pri);font-weight:650}
+.wide{width:100%}
+.back{border:0;background:none;padding:8px;margin-left:-8px;min-width:44px;font-size:1.3rem}
+.danger{color:var(--out)}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:3}
+nav a{color:var(--dim);text-decoration:none;font-size:.75rem;text-align:center;padding:8px 2px 9px;min-height:56px}
+nav a[aria-current]{color:var(--pri);font-weight:650}
+nav svg{display:block;margin:0 auto 2px;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Tag harga: tanda utama app */
+.tag{position:relative;background:var(--pri);color:var(--on);border-radius:26px 26px 12px 12px;padding:38px 20px 18px;margin:20px 0 16px}
+.tag:before{content:"";position:absolute;top:13px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg)}
+.tag:after{content:"";position:absolute;left:50%;top:-16px;height:36px;border-left:2px solid var(--dim)}
+.tag .big{font-size:2.5rem;font-weight:720;line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.tag dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0;padding-top:12px;border-top:1px dashed currentColor}
+.tag dt{font-size:.8rem}.tag dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.acts .pri{grid-column:1/-1;min-height:60px;font-size:1.15rem}
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.list>li+li{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 14px;color:inherit;text-decoration:none;width:100%;min-height:58px;text-align:left;border:0;border-radius:0;background:none;justify-content:flex-start}
+.row>.g{flex:1;min-width:0;overflow-wrap:anywhere}
+.row small,.dim{color:var(--dim);font-size:.875rem}.row small{display:block}
+.num{text-align:right;white-space:nowrap;font-weight:600}
+.masuk{color:var(--in)}.keluar{color:var(--out)}
+.void .g,.void .num{text-decoration:line-through;opacity:.6}
+.pic{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--soft);flex:none;display:grid;place-items:center;color:var(--pri);font-weight:700}
+.note{background:var(--warn);color:var(--warnink);border-radius:12px;padding:12px 14px;margin:12px 0}
+.note a{color:inherit;font-weight:650}
+.empty{color:var(--dim);text-align:center;padding:28px 12px}
+label,.lbl{display:block;font-weight:600;font-size:.925rem;margin:16px 0 6px}
+input,select,textarea{font:inherit;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--dim);border-radius:10px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two>*{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:48px}
+.chips [aria-pressed=true]{background:var(--soft);border-color:var(--pri);color:var(--pri);font-weight:650}
+.chips small{color:var(--dim)}
+.pick{padding:0 14px 14px}
+.qty{width:78px;flex:none;text-align:center}
+.step{display:flex;align-items:center;flex:none}.step button{min-width:44px;padding:0;font-size:1.2rem}.step b{min-width:34px;text-align:center}
+.line{padding:12px 14px}.line .row{padding:0}.line .two{margin-top:8px;align-items:end}.line label{margin:0 0 4px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:8px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0}
+.sum dd{margin:0;text-align:right;font-weight:600}.sum .tot{font-weight:750;border-top:1px solid var(--line);padding-top:8px}
+#bar{position:fixed;left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom));padding:10px 16px;background:var(--bg);border-top:1px solid var(--line);z-index:2}
+#bar:empty{display:none}
+#bar.low{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.bul{display:flex;align-items:center;gap:6px;margin:0 0 12px}.bul b{flex:1;text-align:center}
+.count .calc{color:var(--dim);font-size:.875rem;margin:2px 0 0}
+.diff{font-weight:650;font-size:.875rem}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(140px + env(safe-area-inset-bottom));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:20px;width:min(400px,calc(100vw - 32px))}
+dialog::backdrop{background:#0008}
+dialog p{white-space:pre-line}
+dialog div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+summary{padding:12px 0;min-height:44px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,20 @@
+# Reka bentuk: MY STORE (PWA)
+
+**Tujuan:** peniaga baju seorang diri rekod duit keluar masuk dan stok, dan setiap hujung hari kira stok, tahu berapa terjual dan masuk, dan nampak kalau ada yang hilang.
+
+**Dipersetujui:** seorang pengguna, satu phone, Bahasa Melayu, tanpa login, boleh offline.
+**Skrin:** Hari Ini, Stok, Jual, Stok Masuk, Duit, Tutup Hari, Laporan, Backup.
+
+**Pendekatan dipertimbang**
+1. Data dalam phone (IndexedDB): dipilih. Tiada kos, offline. Perlu backup sendiri.
+2. Data online + login: boleh kongsi, tapi setup lebih banyak. Ditolak sebab seorang pengguna.
+
+**Keputusan pembina**
+- HTML/CSS/JS biasa, tiada library, tiada langkah build.
+- Semua kejadian ialah satu `rekod` (awal, masuk, jual, belanja, duitmasuk, kiraan). Stok dan duit dikira dari rekod, tak disimpan berasingan, jadi tak boleh bercanggah.
+- Rekod tak dipadam, hanya ditanda batal.
+- Kiraan sebenar menetapkan stok pada masa itu. Membatalkan jualan sebelum kiraan tak mengubah stok selepas kiraan.
+- Duit disimpan dalam sen (nombor bulat).
+- Kos baju disalin ke jualan semasa dijual; ubah kos kemudian tak ubah untung lama.
+- Bayar pembekal bukan belanja dalam kiraan untung, sebab kos baju dah ditolak semasa jual.
+- Nama app: MY STORE. Setiap pengguna boleh letak nama kedai sendiri di Lagi; data setiap orang duduk dalam phone masing-masing.
