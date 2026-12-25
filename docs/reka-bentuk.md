@@ -3,7 +3,7 @@
 **Tujuan:** peniaga baju seorang diri rekod duit keluar masuk dan stok, dan setiap hujung hari kira stok, tahu berapa terjual dan masuk, dan nampak kalau ada yang hilang.
 
 **Dipersetujui:** seorang pengguna, satu phone, Bahasa Melayu, tanpa login, boleh offline.
-**Skrin:** Hari Ini, Stok, Jual, Stok Masuk, Duit, Tutup Hari, Laporan, Backup.
+**Skrin (versi 2, ikut maklum balas pengguna):** tiga bahagian sahaja: JUAL (jumlah hari ini dan butang jual), STOK (saiz, masuk, keluar, baki), UNTUNG (hari, minggu, bulan). Pilihan jarang guna disorok. Dwibahasa BM/EN.
 
 **Pendekatan dipertimbang**
 1. Data dalam phone (IndexedDB): dipilih. Tiada kos, offline. Perlu backup sendiri.

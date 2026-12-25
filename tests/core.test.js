@@ -25,6 +25,10 @@ test('kiraan menetapkan stok; batal jualan lama tak ubah stok semasa', () => {
   x[2].voidedAt = t(3); assert.equal(c.stockMap(x).get('M'), 11);
   x.push(r('jual', t(3), { items: [it('M', 1)], amount: 5000 })); assert.equal(c.stockMap(x).get('M'), 10);
 });
+test('masuk, keluar, baki sejak mula', () => {
+  const x = base(); x.push(r('kiraan', t(3), { items: [{ pid: 'p', vid: 'M', expected: 12, counted: 11 }] }));
+  assert.deepEqual(c.moves(x).get('M'), { open: 0, in: 15, sold: 3, laras: -1, expected: 11 });
+});
 test('batal jualan pulangkan stok dan duit', () => {
   const x = base(); x[2].voidedAt = 1;
   assert.equal(c.stockMap(x).get('M'), 15); assert.equal(c.cash(x).masuk, 0);

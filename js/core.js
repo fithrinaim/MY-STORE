@@ -46,8 +46,8 @@ function apply(m, type, i) {
   const now = m.get(i.vid) || 0;
   m.set(i.vid, type === 'kiraan' ? i.counted : now + (type === 'jual' ? -i.qty : i.qty));
 }
-export function dayMoves(rekod, day) {
-  const [from, to] = range('hari', day);
+export const dayMoves = (rekod, day) => moves(rekod, ...range('hari', day));
+export function moves(rekod, from = -Infinity, to = Infinity) {
   const out = new Map();
   const row = (vid, open = 0) => { if (!out.has(vid)) out.set(vid, { open, in: 0, sold: 0, laras: 0, expected: open }); return out.get(vid); };
   for (const [vid, q] of stockMap(rekod, from)) row(vid, q);
